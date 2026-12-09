@@ -2,6 +2,8 @@ const conversations = new Map()
 
 // Optimize this for Isolation
 
+// Databases 
+
 export function getHistory(conversationId) {
     const history = conversations.get(conversationId) ?? []
 

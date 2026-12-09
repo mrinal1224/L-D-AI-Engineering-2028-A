@@ -16,11 +16,11 @@ Use existing StudyGoal and StudyPlan models. Seed a React goal with topics Hooks
 ```json
 { "goalId": "<existing MongoDB goal ID>" }
 ```
-HTTP 200: `{ "goalId": "...", "days": 5, "availableHours": 7.5, "generatedPlan": "Day 1: ..." }`. The example assumes today and the deadline are both included. Preview must not create a database record.
+HTTP 200: `{ "goalId": "...", "days": 5, "availableHours": 7.5, "goalVersion": "<goal updatedAt ISO string>", "generatedPlan": "Day 1: ..." }`. The example assumes today and the deadline are both included. Preview must not create a database record.
 
 `POST /api/plans/confirm`
 ```json
-{ "goalId": "<existing MongoDB goal ID>", "generatedPlan": "<preview text approved by student>" }
+{ "goalId": "<existing MongoDB goal ID>", "goalVersion": "<version from preview>", "generatedPlan": "<preview text approved by student>" }
 ```
 HTTP 201: saved StudyPlan with `source: "ai"`, matching goalId and generatedPlan. This is a student-approved editable draft; do not imply the submitted text is independently verified model output. Reject blank text or text over the existing model limit of 50,000 characters.
 

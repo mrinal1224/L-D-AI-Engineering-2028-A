@@ -112,7 +112,7 @@ export async function generatePlan(req, res) {
 
 export async function chat(req, res) {
   // Extract the user's prompt.
-  const { prompt } = req.body ?? {};
+  const { prompt , conversationId } = req.body ?? {};
 
   const userMessage = prompt
 
@@ -125,7 +125,7 @@ export async function chat(req, res) {
 
   try {
     // STEP 4 — Send the prompt to Gemini through LangChain.
-    let history = getHistory()
+    let history = getHistory(conversationId)
 
     const messages = [
       { role: 'system', content: STUDY_ASSISTANT_SYSTEM_PROMPT },
@@ -145,8 +145,8 @@ export async function chat(req, res) {
     // STEP 5 — Extract the generated text.
     const answer = result.text ?? "";
 
-    addMessage('user', userMessage)
-    addMessage('system', answer)
+    addMessage(conversationId , 'user', userMessage)
+    addMessage(conversationId , 'system', answer)
 
     // STEP 6 — Return the response to the client.
     return res.json({
@@ -161,3 +161,6 @@ export async function chat(req, res) {
     });
   }
 }
+
+// Identify the Gaps
+

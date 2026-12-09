@@ -1,19 +1,31 @@
-const conversationMemory = []
+const conversations = new Map()
+
+// Optimize this for Isolation
+
+export function getHistory(conversationId) {
+    const history = conversations.get(conversationId) ?? []
+
+    return [...history]
+}
+
+export function addMessage(conversationId, role, content) {
+    if (!conversations.has(conversationId)) {
+        conversations.set(conversationId, [])
+
+    }
+
+    const history = conversations.get(conversationId)
+
+    history.push({
+        role, content
+    })
 
 
-export function getHistory(){
-    return [...conversationMemory]
 }
 
 
-export function addMessage(role, content) {
-    conversationMemory.push({ role, content })
-    console.log(conversationMemory)
-}
-
-
-export function clearHistory(){
-    conversationMemory.length = 0
+export function clearHistory() {
+  
 }
 
 
